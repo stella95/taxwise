@@ -1,0 +1,351 @@
+body {
+  margin: 0;
+  background: oklch(0.17 0.035 285);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+::selection {
+  background: oklch(0.6 0.18 290 / 0.35);
+}
+
+/* Page layout */
+
+.calculator-page {
+  min-height: 100vh;
+  background: radial-gradient(120% 100% at 20% -10%, oklch(0.28 0.09 285) 0%, oklch(0.17 0.035 285) 45%), oklch(0.17 0.035 285);
+  padding: 56px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: oklch(0.96 0.01 285);
+}
+
+.calculator-container {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.calculator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.calculator-title {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+}
+
+.calculator-subtitle {
+  color: oklch(0.7 0.03 285);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.calculator-toggles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Segmented toggle buttons (mode / language) */
+
+.segment-group {
+  display: flex;
+  background: oklch(0.22 0.04 285);
+  border: 1px solid oklch(0.32 0.05 285);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.segment {
+  flex: 1;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  color: oklch(0.72 0.03 285);
+}
+
+.segment--small {
+  flex: none;
+  padding: 8px 14px;
+}
+
+.segment.is-active {
+  background: linear-gradient(135deg, oklch(0.55 0.16 292), oklch(0.5 0.15 260));
+  color: white;
+}
+
+/* Grid + cards */
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.calculator-card {
+  background: oklch(0.22 0.035 285);
+  border: 1px solid oklch(0.3 0.045 285);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calculator-card--inputs {
+  padding: 32px;
+  gap: 22px;
+}
+
+.card-heading {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.card-heading--lg {
+  font-size: 18px;
+}
+
+/* Form fields */
+
+.fields-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 13px;
+  color: oklch(0.72 0.03 285);
+  font-weight: 600;
+}
+
+.field-input-wrap {
+  position: relative;
+}
+
+.field-euro {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: oklch(0.6 0.03 285);
+  font-size: 18px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.field-input {
+  width: 100%;
+  background: oklch(0.19 0.03 285);
+  border: 1px solid oklch(0.35 0.05 285);
+  border-radius: 12px;
+  padding: 14px 32px 14px 16px;
+  font-size: 18px;
+  color: white;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+}
+
+.field-select {
+  background: oklch(0.19 0.03 285);
+  border: 1px solid oklch(0.35 0.05 285);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: white;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  width: 100%;
+}
+
+.divider {
+  height: 1px;
+  background: oklch(0.32 0.04 285);
+}
+
+.computed-box {
+  background: oklch(0.19 0.03 285);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.computed-box-label {
+  color: oklch(0.72 0.03 285);
+}
+
+.computed-box-value {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+}
+
+.submit-button {
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg, oklch(0.55 0.16 292), oklch(0.5 0.15 260));
+  color: white;
+}
+
+/* Results column */
+
+.results-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.total-due-card {
+  background: linear-gradient(135deg, oklch(0.4 0.13 292), oklch(0.32 0.12 255));
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 20px 50px -20px oklch(0.3 0.1 285 / 0.6);
+}
+
+.total-due-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: oklch(0.92 0.02 285 / 0.85);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.total-due-amount {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 44px;
+  letter-spacing: -0.01em;
+}
+
+.total-due-detail {
+  font-size: 14px;
+  color: oklch(0.92 0.02 285 / 0.8);
+  margin-top: 4px;
+}
+
+.bracket-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bracket-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bracket-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: oklch(0.72 0.03 285);
+  white-space: nowrap;
+}
+
+.bracket-row-rate {
+  color: oklch(0.85 0.02 285);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.bracket-row-tax {
+  color: white;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.bracket-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: oklch(0.19 0.03 285);
+  overflow: hidden;
+}
+
+.bracket-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, oklch(0.62 0.17 292), oklch(0.6 0.16 255));
+}
+
+.advance-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: oklch(0.78 0.03 285);
+}
+
+.advance-row-value {
+  color: white;
+  font-weight: 600;
+}
+
+.advance-row.is-total {
+  font-size: 15px;
+  color: oklch(0.96 0.01 285);
+}
+
+.advance-row.is-total .advance-row-label {
+  font-weight: 600;
+}
+
+.advance-row.is-total .advance-row-value {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+}

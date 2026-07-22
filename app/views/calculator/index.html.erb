@@ -1,134 +1,134 @@
 <% content_for(:title) { calc_t(:title) } %>
 
-<div style="min-height: 100vh; background: radial-gradient(120% 100% at 20% -10%, oklch(0.28 0.09 285) 0%, oklch(0.17 0.035 285) 45%), oklch(0.17 0.035 285); padding: 56px 32px 80px; display: flex; flex-direction: column; align-items: center; color: oklch(0.96 0.01 285);">
-    <div style="width: 100%; max-width: 1080px; display: flex; flex-direction: column; gap: 36px;">
+<div class="calculator-page">
+  <div class="calculator-container">
 
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
-        <div>
-          <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em;"><%= calc_t(:title) %></div>
-          <div style="color: oklch(0.7 0.03 285); font-size: 15px; margin-top: 4px;"><%= calc_t(:subtitle) %></div>
+    <div class="calculator-header">
+      <div>
+        <div class="calculator-title"><%= calc_t(:title) %></div>
+        <div class="calculator-subtitle"><%= calc_t(:subtitle) %></div>
+      </div>
+      <div class="calculator-toggles">
+        <div class="segment-group">
+          <%= link_to calc_t(:simple), root_path(calculator_query(mode: "simple")), class: segment_class(@calculation.simple?) %>
+          <%= link_to calc_t(:full), root_path(calculator_query(mode: "full")), class: segment_class(@calculation.full?) %>
         </div>
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="display: flex; background: oklch(0.22 0.04 285); border: 1px solid oklch(0.32 0.05 285); border-radius: 999px; padding: 4px; gap: 4px;">
-            <%= link_to calc_t(:simple), root_path(calculator_query(mode: "simple")), style: segment_style(@calculation.simple?) %>
-            <%= link_to calc_t(:full), root_path(calculator_query(mode: "full")), style: segment_style(@calculation.full?) %>
-          </div>
-          <div style="display: flex; background: oklch(0.22 0.04 285); border: 1px solid oklch(0.32 0.05 285); border-radius: 999px; padding: 4px; gap: 4px;">
-            <%= link_to "EN", root_path(calculator_query(language: "en")), style: segment_style(@calculation.language == "en", small: true) %>
-            <%= link_to "EL", root_path(calculator_query(language: "el")), style: segment_style(@calculation.language == "el", small: true) %>
-          </div>
+        <div class="segment-group">
+          <%= link_to "EN", root_path(calculator_query(language: "en")), class: segment_class(@calculation.language == "en", small: true) %>
+          <%= link_to "EL", root_path(calculator_query(language: "el")), class: segment_class(@calculation.language == "el", small: true) %>
         </div>
       </div>
-
-      <%= form_with model: @calculation, url: root_path, method: :get, scope: :calculation do |f| %>
-        <%= f.hidden_field :mode %>
-        <%= f.hidden_field :language %>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
-
-          <div style="<%= card_style %>padding: 32px; gap: 22px;">
-            <div style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 18px;"><%= calc_t(:inputs) %></div>
-
-            <% if @calculation.simple? %>
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <label style="<%= label_style %>"><%= calc_t(:taxable_income) %></label>
-                <div style="position: relative;">
-                  <span style="<%= euro_span_style %>">€</span>
-                  <%= f.text_field :taxable_income, placeholder: "0", inputmode: "decimal", style: input_style %>
-                </div>
-              </div>
-            <% else %>
-              <div style="display: flex; flex-direction: column; gap: 18px;">
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                  <label style="<%= label_style %>"><%= calc_t(:total_gains) %></label>
-                  <div style="position: relative;">
-                    <span style="<%= euro_span_style %>">€</span>
-                    <%= f.text_field :total_gains, placeholder: "0", inputmode: "decimal", style: input_style %>
-                  </div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                  <label style="<%= label_style %>"><%= calc_t(:expenses) %></label>
-                  <div style="position: relative;">
-                    <span style="<%= euro_span_style %>">€</span>
-                    <%= f.text_field :expenses, placeholder: "0", inputmode: "decimal", style: input_style %>
-                  </div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 10px;">
-                  <label style="<%= label_style %>"><%= calc_t(:insurance_category) %></label>
-                  <%= f.select :insurance_rank_key,
-                        options_for_select(@calculation.insurance_ranks.map { |r| [insurance_rank_label(r.key), r.key] }, @calculation.insurance_rank_key),
-                        {}, style: select_style %>
-                </div>
-              </div>
-            <% end %>
-
-            <div style="height: 1px; background: oklch(0.32 0.04 285);"></div>
-
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <label style="<%= label_style %>"><%= calc_t(:last_years_advance) %></label>
-              <div style="position: relative;">
-                <span style="<%= euro_span_style %>">€</span>
-                <%= f.text_field :last_years_advance, placeholder: "0", inputmode: "decimal", style: input_style %>
-              </div>
-            </div>
-
-            <% if @calculation.full? %>
-              <div style="background: oklch(0.19 0.03 285); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; font-size: 14px;">
-                <span style="color: oklch(0.72 0.03 285);"><%= calc_t(:taxable_computed) %></span>
-                <span style="font-family: 'Sora', sans-serif; font-weight: 700;"><%= money(@result.taxable_income) %></span>
-              </div>
-            <% end %>
-
-            <%= submit_tag calc_t(:calculate), style: "border: none; border-radius: 12px; padding: 16px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; background: linear-gradient(135deg, oklch(0.55 0.16 292), oklch(0.5 0.15 260)); color: white;" %>
-          </div>
-
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-
-            <div style="background: linear-gradient(135deg, oklch(0.4 0.13 292), oklch(0.32 0.12 255)); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 20px 50px -20px oklch(0.3 0.1 285 / 0.6);">
-              <div style="font-size: 13px; font-weight: 600; color: oklch(0.92 0.02 285 / 0.85); letter-spacing: 0.02em; text-transform: uppercase;"><%= calc_t(:total_due) %></div>
-              <div style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.01em;"><%= money(@result.total_due) %></div>
-              <div style="font-size: 14px; color: oklch(0.92 0.02 285 / 0.8); margin-top: 4px;">
-                <%= calc_t(:taxes_advance_line, taxes: money(@result.taxes), advance: money(@result.advance)) %>
-              </div>
-            </div>
-
-            <div style="<%= card_style %>">
-              <div style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px;"><%= calc_t(:bracket_breakdown) %></div>
-              <div style="display: flex; flex-direction: column; gap: 10px;">
-                <% @result.bracket_rows.each do |row| %>
-                  <div style="display: flex; flex-direction: column; gap: 4px;">
-                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: oklch(0.72 0.03 285); white-space: nowrap;">
-                      <span><%= bracket_range_label(row) %></span>
-                      <span style="color: oklch(0.85 0.02 285); font-weight: 600; flex-shrink: 0;"><%= (row.rate * 100).round %>%</span>
-                      <span style="color: white; font-weight: 600; flex-shrink: 0; margin-left: auto;"><%= money(row.tax) %></span>
-                    </div>
-                    <div style="height: 6px; border-radius: 999px; background: oklch(0.19 0.03 285); overflow: hidden;">
-                      <div style="height: 100%; border-radius: 999px; background: linear-gradient(90deg, oklch(0.62 0.17 292), oklch(0.6 0.16 255)); width: <%= [(row.slice / @result.max_slice) * 100, 100].min %>%;"></div>
-                    </div>
-                  </div>
-                <% end %>
-              </div>
-            </div>
-
-            <div style="<%= card_style %>">
-              <div style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px;"><%= calc_t(:advance_payment) %></div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; color: oklch(0.78 0.03 285);">
-                <span><%= calc_t(:taxes_times_rate) %></span>
-                <span style="color: white; font-weight: 600;"><%= money(@result.taxes_times_rate) %></span>
-              </div>
-              <div style="display: flex; justify-content: space-between; font-size: 14px; color: oklch(0.78 0.03 285);">
-                <span><%= calc_t(:minus_last_years) %></span>
-                <span style="color: white; font-weight: 600;"><%= money(@result.last_years_advance) %></span>
-              </div>
-              <div style="height: 1px; background: oklch(0.32 0.04 285);"></div>
-              <div style="display: flex; justify-content: space-between; font-size: 15px;">
-                <span style="font-weight: 600;"><%= calc_t(:this_years_advance) %></span>
-                <span style="font-family: 'Sora', sans-serif; font-weight: 700;"><%= money(@result.advance) %></span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      <% end %>
     </div>
+
+    <%= form_with model: @calculation, url: root_path, method: :get, scope: :calculation do |f| %>
+      <%= f.hidden_field :mode %>
+      <%= f.hidden_field :language %>
+
+      <div class="calculator-grid">
+
+        <div class="calculator-card calculator-card--inputs">
+          <div class="card-heading card-heading--lg"><%= calc_t(:inputs) %></div>
+
+          <% if @calculation.simple? %>
+            <div class="field">
+              <label class="field-label"><%= calc_t(:taxable_income) %></label>
+              <div class="field-input-wrap">
+                <span class="field-euro">€</span>
+                <%= f.text_field :taxable_income, placeholder: "0", inputmode: "decimal", class: "field-input" %>
+              </div>
+            </div>
+          <% else %>
+            <div class="fields-group">
+              <div class="field">
+                <label class="field-label"><%= calc_t(:total_gains) %></label>
+                <div class="field-input-wrap">
+                  <span class="field-euro">€</span>
+                  <%= f.text_field :total_gains, placeholder: "0", inputmode: "decimal", class: "field-input" %>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label"><%= calc_t(:expenses) %></label>
+                <div class="field-input-wrap">
+                  <span class="field-euro">€</span>
+                  <%= f.text_field :expenses, placeholder: "0", inputmode: "decimal", class: "field-input" %>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label"><%= calc_t(:insurance_category) %></label>
+                <%= f.select :insurance_rank_key,
+                      options_for_select(@calculation.insurance_ranks.map { |r| [insurance_rank_label(r.key), r.key] }, @calculation.insurance_rank_key),
+                      {}, class: "field-select" %>
+              </div>
+            </div>
+          <% end %>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label class="field-label"><%= calc_t(:last_years_advance) %></label>
+            <div class="field-input-wrap">
+              <span class="field-euro">€</span>
+              <%= f.text_field :last_years_advance, placeholder: "0", inputmode: "decimal", class: "field-input" %>
+            </div>
+          </div>
+
+          <% if @calculation.full? %>
+            <div class="computed-box">
+              <span class="computed-box-label"><%= calc_t(:taxable_computed) %></span>
+              <span class="computed-box-value"><%= money(@result.taxable_income) %></span>
+            </div>
+          <% end %>
+
+          <%= submit_tag calc_t(:calculate), class: "submit-button" %>
+        </div>
+
+        <div class="results-column">
+
+          <div class="total-due-card">
+            <div class="total-due-label"><%= calc_t(:total_due) %></div>
+            <div class="total-due-amount"><%= money(@result.total_due) %></div>
+            <div class="total-due-detail">
+              <%= calc_t(:taxes_advance_line, taxes: money(@result.taxes), advance: money(@result.advance)) %>
+            </div>
+          </div>
+
+          <div class="calculator-card">
+            <div class="card-heading"><%= calc_t(:bracket_breakdown) %></div>
+            <div class="bracket-rows">
+              <% @result.bracket_rows.each do |row| %>
+                <div class="bracket-row">
+                  <div class="bracket-row-header">
+                    <span><%= bracket_range_label(row) %></span>
+                    <span class="bracket-row-rate"><%= (row.rate * 100).round %>%</span>
+                    <span class="bracket-row-tax"><%= money(row.tax) %></span>
+                  </div>
+                  <div class="bracket-bar">
+                    <div class="bracket-bar-fill" style="width: <%= [(row.slice / @result.max_slice) * 100, 100].min %>%;"></div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="calculator-card">
+            <div class="card-heading"><%= calc_t(:advance_payment) %></div>
+            <div class="advance-row">
+              <span class="advance-row-label"><%= calc_t(:taxes_times_rate) %></span>
+              <span class="advance-row-value"><%= money(@result.taxes_times_rate) %></span>
+            </div>
+            <div class="advance-row">
+              <span class="advance-row-label"><%= calc_t(:minus_last_years) %></span>
+              <span class="advance-row-value"><%= money(@result.last_years_advance) %></span>
+            </div>
+            <div class="divider"></div>
+            <div class="advance-row is-total">
+              <span class="advance-row-label"><%= calc_t(:this_years_advance) %></span>
+              <span class="advance-row-value"><%= money(@result.advance) %></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    <% end %>
   </div>
+</div>
