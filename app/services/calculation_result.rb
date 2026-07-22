@@ -1,12 +1,12 @@
 class CalculationResult
-  ADVANCE_RATES = { 2026 => 0.55 }.freeze
+  ADVANCE_RATES = { 2026 => BigDecimal("0.55") }.freeze
 
   def initialize(calculation)
     @calculation = calculation
   end
 
   def taxable_income
-    @taxable_income ||= @calculation.simple? ? @calculation.taxable_income.to_f : full_taxable_income
+    @taxable_income ||= @calculation.simple? ? decimal(@calculation.taxable_income) : full_taxable_income
   end
 
   def bracket_rows
@@ -22,7 +22,7 @@ class CalculationResult
   end
 
   def last_years_advance
-    @calculation.last_years_advance.to_f
+    decimal(@calculation.last_years_advance)
   end
 
   def advance_rate
@@ -44,6 +44,12 @@ class CalculationResult
   private
 
   def full_taxable_income
-    @calculation.total_gains.to_f - @calculation.expenses.to_f - (@calculation.insurance_rank&.monthly_amount.to_f * 12)
+    decimal(@calculation.total_gains) - decimal(@calculation.expenses) - ((@calculation.insurance_rank&.monthly_amount || 0) * 12)
+  end
+
+  # Raw Calculation attributes are always strings straight from a form field, so blank/garbage input
+  # must safely become 0 rather than raise — BigDecimal(str) raises on non-numeric input, unlike .to_f.
+  def decimal(value)
+    BigDecimal(value.presence || "0", exception: false) || BigDecimal("0")
   end
 end

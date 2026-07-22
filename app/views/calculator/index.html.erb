@@ -103,7 +103,7 @@
                     <span class="bracket-row-tax"><%= money(row.tax) %></span>
                   </div>
                   <div class="bracket-bar">
-                    <div class="bracket-bar-fill" style="width: <%= [(row.slice / @result.max_slice) * 100, 100].min %>%;"></div>
+                    <div class="bracket-bar-fill" style="width: <%= [(row.slice / @result.max_slice) * 100, 100].min.to_f.round(2) %>%;"></div>
                   </div>
                 </div>
               <% end %>

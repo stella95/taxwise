@@ -41,6 +41,23 @@ class CalculationResultTest < ActiveSupport::TestCase
     assert_in_delta 0.0, result.total_due, 0.01
   end
 
+  test "non-numeric input computes as zero rather than raising" do
+    calculation = Calculation.new(mode: "simple", taxable_income: "not a number", last_years_advance: "also garbage")
+    result = CalculationResult.new(calculation)
+
+    assert_in_delta 0.0, result.taxable_income, 0.01
+    assert_in_delta 0.0, result.last_years_advance, 0.01
+    assert_in_delta 0.0, result.total_due, 0.01
+  end
+
+  test "money values are exact BigDecimal, not float" do
+    calculation = Calculation.new(mode: "simple", taxable_income: "25000", last_years_advance: "1200")
+    result = CalculationResult.new(calculation)
+
+    assert_kind_of BigDecimal, result.taxes
+    assert_kind_of BigDecimal, result.total_due
+  end
+
   test "max_slice is never zero, to keep bracket bar widths safe to divide by" do
     result = CalculationResult.new(Calculation.new(mode: "simple", taxable_income: "0"))
 
