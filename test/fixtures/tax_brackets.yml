@@ -1,0 +1,41 @@
+bracket_1:
+  year: 2026
+  category: default
+  lower_bound: 0
+  upper_bound: 10000
+  rate: 0.09
+
+bracket_2:
+  year: 2026
+  category: default
+  lower_bound: 10000
+  upper_bound: 20000
+  rate: 0.20
+
+bracket_3:
+  year: 2026
+  category: default
+  lower_bound: 20000
+  upper_bound: 30000
+  rate: 0.26
+
+bracket_4:
+  year: 2026
+  category: default
+  lower_bound: 30000
+  upper_bound: 40000
+  rate: 0.34
+
+bracket_5:
+  year: 2026
+  category: default
+  lower_bound: 40000
+  upper_bound: 60000
+  rate: 0.39
+
+bracket_6:
+  year: 2026
+  category: default
+  lower_bound: 60000
+  upper_bound:
+  rate: 0.44

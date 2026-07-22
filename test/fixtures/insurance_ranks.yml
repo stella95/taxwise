@@ -1,0 +1,34 @@
+rank_1:
+  year: 2026
+  key: "1"
+  monthly_amount: 250.77
+
+rank_2:
+  year: 2026
+  key: "2"
+  monthly_amount: 300.93
+
+rank_3:
+  year: 2026
+  key: "3"
+  monthly_amount: 360.63
+
+rank_4:
+  year: 2026
+  key: "4"
+  monthly_amount: 433.47
+
+rank_5:
+  year: 2026
+  key: "5"
+  monthly_amount: 519.45
+
+rank_6:
+  year: 2026
+  key: "6"
+  monthly_amount: 675.87
+
+rank_special:
+  year: 2026
+  key: special
+  monthly_amount: 150.46
