@@ -6,15 +6,12 @@ class Calculation
 
   attr_accessor(*ATTRIBUTES)
 
-  validates :mode, inclusion: { in: MODES }
-  validates :language, inclusion: { in: -> { I18n.available_locales.map(&:to_s) } }
-
   def mode
-    @mode.presence || "simple"
+    MODES.include?(@mode) ? @mode : "simple"
   end
 
   def language
-    @language.presence || "en"
+    available_locales.include?(@language) ? @language : "en"
   end
 
   def simple?
@@ -39,5 +36,11 @@ class Calculation
 
   def to_query(overrides = {})
     ATTRIBUTES.index_with { |attribute| public_send(attribute) }.merge(overrides)
+  end
+
+  private
+
+  def available_locales
+    I18n.available_locales.map(&:to_s)
   end
 end

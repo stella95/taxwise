@@ -31,9 +31,11 @@ class CalculatorControllerTest < ActionDispatch::IntegrationTest
     assert_match "6,386.99", response.body
   end
 
-  test "invalid mode does not raise" do
+  test "invalid mode falls back to simple mode instead of raising" do
     get root_path, params: { calculation: { mode: "bogus" } }
 
     assert_response :success
+    assert_select "input[name=?]", "calculation[taxable_income]"
+    assert_select "input[name=?]", "calculation[total_gains]", count: 0
   end
 end

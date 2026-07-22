@@ -29,16 +29,12 @@ class CalculationTest < ActiveSupport::TestCase
     assert_nil calculation.last_years_advance
   end
 
-  test "validates mode inclusion" do
-    calculation = Calculation.new(mode: "bogus")
-    assert_not calculation.valid?
-    assert_includes calculation.errors.attribute_names, :mode
+  test "mode falls back to default when invalid, not just when blank" do
+    assert_equal "simple", Calculation.new(mode: "bogus").mode
   end
 
-  test "validates language inclusion" do
-    calculation = Calculation.new(language: "bogus")
-    assert_not calculation.valid?
-    assert_includes calculation.errors.attribute_names, :language
+  test "language falls back to default when invalid, not just when blank" do
+    assert_equal "en", Calculation.new(language: "bogus").language
   end
 
   test "insurance_rank finds the matching rank for the current year" do
